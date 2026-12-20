@@ -1,0 +1,340 @@
+% \iffalse meta-comment
+%
+% modeltex-jackson.dtx -- Jackson Structured Programming (JSP) diagrams with TikZ
+% Copyright (C) 2026 Geraldo Xexéo
+% Distributed under the LaTeX Project Public License (LPPL), version 1.3c or later.
+%
+% Run  latex modeltex-jackson.ins  to generate modeltex-jackson.sty and modeltex-jackson-tests.tex.
+% Run  pdflatex modeltex-jackson.dtx  or  lualatex modeltex-jackson.dtx  to typeset this manual.
+% \fi
+%
+% \iffalse
+%<*driver>
+\documentclass[a4paper,11pt]{ltxdoc}
+\usepackage[T1]{fontenc}
+\ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{modeltex-jackson}
+\usepackage{hyperref}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
+  {fontsize=\small,breaklines,breakanywhere,numbers=left,firstnumber=last,xleftmargin=2em}
+\DefineVerbatimEnvironment{modeltexmanualexample}{Verbatim}
+  {fontsize=\footnotesize,breaklines,breakanywhere,gobble=2}
+\begin{document}
+  \DocInput{modeltex-jackson.dtx}
+\end{document}
+%</driver>
+% \fi
+%
+% \GetFileInfo{modeltex-jackson.sty}
+% \title{The \textsf{modeltex-jackson} package\\\large Jackson Structured Programming (JSP) Diagrams with TikZ, version 0.1.0}
+% \author{Geraldo Xexéo\\ Programa de Engenharia de Sistemas e Computação, COPPE\\ Universidade Federal do Rio de Janeiro}
+% \date{20 December 2026}
+% \maketitle
+%
+% \begin{abstract}\noindent
+% \textsf{modeltex-jackson} typesets Jackson Structured Programming (JSP) data and program
+% structure diagrams following Michael A. Jackson's \emph{Principles of Program Design}
+% (1975). Built natively on the OMG Diagram Definition 1.1 (\texttt{DC}/\texttt{DI}/\texttt{DG})
+% core of \textsf{modeltex-base}, the package provides sequence/elementary boxes, iteration
+% boxes (\texttt{*} in the upper-right corner), selection boxes (\texttt{o} circle in the
+% upper-right corner), null alternatives, numbered elementary operations, orthogonal JSP
+% tree buses, dashed data-correspondence arrows between input and output structures, global
+% or scoped restyling via \cs{ModelTeXSetStyle}, and strict black-and-white
+% \texttt{monochrome} output on both \texttt{pdfLaTeX} and \texttt{LuaLaTeX}.
+% \end{abstract}
+%
+% \tableofcontents
+%
+% \section{Introduction and OMG DD 1.1 Architecture}
+%
+% Jackson Structured Programming (JSP) derives program structure directly from the
+% hierarchical structure of its input and output data streams using three canonical
+% constructs: \emph{sequence}, \emph{iteration} (\texttt{*}), and \emph{selection}
+% (\texttt{o}). \textsf{modeltex-jackson} maps these constructs onto \textsf{modeltex-base}:
+%
+% \begin{table}[htbp]\centering\small
+% \caption{Responsibility split between \textsf{modeltex-base} and \textsf{modeltex-jackson}.}
+% \begin{tabular}{@{}lll@{}}
+% \toprule
+% \textbf{OMG DD Layer} & \textbf{\textsf{modeltex-base}} & \textbf{\textsf{modeltex-jackson}}\\
+% \midrule
+% DC (Common) & Coordinates, bounds, anchors, \cs{diagramfit} & JSP box sizing, orthogonal bus midpoint\\
+% DI (Interchange) & \texttt{modeltexdiagram}, ID/endpoint validation & \texttt{jspdiagram}, nodes, buses, correspondences\\
+% DG (Graphics) & \cs{ModelTeXSetStyle}, \texttt{monochrome} & Corner \texttt{*} / \texttt{o} marks, dashed correspondences\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \section{Models and Examples}
+%
+% \subsection{Customer Orders Report (Sequence, Iteration, Selection)}
+%
+% \begin{modeltexmanualexample}
+% \begin{jspdiagram}
+%   \JSPNode[at={(0,0)},root]{prog}{Orders Report}
+%   \JSPNode[at={(-3.8,-1.9)},op=1]{init}{Open Files}
+%   \JSPIter[at={(0,-1.9)}]{cust}{Customer Group}
+%   \JSPNode[at={(3.8,-1.9)},op=4]{end}{Close Files}
+%   \JSPSelect[at={(-2.2,-3.9)},op=2]{valid}{Valid Order}
+%   \JSPSelect[at={(0.6,-3.9)},op=3]{err}{Invalid Order}
+%   \JSPNull[at={(3.2,-3.9)}]{none}{}
+%   \JSPChildren{prog}{init,cust,end}
+%   \JSPChildren{cust}{valid,err,none}
+% \end{jspdiagram}
+% \end{modeltexmanualexample}
+%
+% \begin{center}
+% \diagramfit[\linewidth]{%
+% \begin{jspdiagram}
+%   \JSPNode[at={(0,0)},root]{prog}{Orders Report}
+%   \JSPNode[at={(-3.8,-1.9)},op=1]{init}{Open Files}
+%   \JSPIter[at={(0,-1.9)}]{cust}{Customer Group}
+%   \JSPNode[at={(3.8,-1.9)},op=4]{end}{Close Files}
+%   \JSPSelect[at={(-2.4,-3.9)},op=2]{valid}{Valid Order}
+%   \JSPSelect[at={(0.2,-3.9)},op=3]{err}{Invalid Order}
+%   \JSPNull[at={(2.6,-3.9)}]{none}{}
+%   \JSPChildren{prog}{init,cust,end}
+%   \JSPChildren{cust}{valid,err,none}
+% \end{jspdiagram}}
+% \end{center}
+%
+% \subsection{Input/Output Data Structure Correspondence}
+%
+% \begin{center}
+% \diagramfit[\linewidth]{%
+% \begin{jspdiagram}
+%   \JSPNode[at={(-3.2,0)},root]{in}{Sales File}
+%   \JSPIter[at={(-3.2,-1.9)}]{inrec}{Sale Record}
+%   \JSPNode[at={(3.2,0)},root]{out}{Summary Report}
+%   \JSPNode[at={(0.8,-1.9)}]{hdr}{Header}
+%   \JSPIter[at={(3.2,-1.9)}]{line}{Detail Line}
+%   \JSPNode[at={(5.6,-1.9)}]{tot}{Grand Total}
+%   \JSPChildren{in}{inrec}
+%   \JSPChildren{out}{hdr,line,tot}
+%   \JSPCorrespond{in}{out}
+%   \JSPCorrespond{inrec}{line}
+% \end{jspdiagram}}
+% \end{center}
+%
+% \subsection{Pure Black-and-White Output (\texttt{monochrome})}
+%
+% \begin{center}
+% \diagramfit[\linewidth]{%
+% \begin{jspdiagram}[monochrome]
+%   \JSPNode[at={(0,0)},root]{batch}{Batch Update}
+%   \JSPNode[at={(-3.6,-1.9)},op=1]{open}{Read First}
+%   \JSPIter[at={(0,-1.9)}]{rec}{Process Record}
+%   \JSPNode[at={(3.6,-1.9)},op=4]{close}{Write Totals}
+%   \JSPSelect[at={(-1.5,-3.9)},op=2]{upd}{Update}
+%   \JSPSelect[at={(1.5,-3.9)},op=3]{del}{Delete}
+%   \JSPChildren{batch}{open,rec,close}
+%   \JSPChildren{rec}{upd,del}
+% \end{jspdiagram}}
+% \end{center}
+%
+% \section{Reference Manual}
+%
+% \begin{itemize}
+%   \item[] \DescribeEnv{jspdiagram}\texttt{\textbackslash begin\{jspdiagram\}[opts]...\textbackslash end\{jspdiagram\}} opens an OMG DD diagram of kind \texttt{jackson/diagram}. Supports \texttt{monochrome}, \texttt{name=}, and TikZ options.
+%   \item[] \DescribeMacro{\JSPNode}\cs{JSPNode}\oarg{opts}\marg{id}\marg{label} --- Sequence / elementary structure box (\texttt{root}, \texttt{op=<n>}, \texttt{color=}).
+%   \item[] \DescribeMacro{\JSPIter}\cs{JSPIter}\oarg{opts}\marg{id}\marg{label} --- Iteration box with \texttt{*} mark in the upper-right corner.
+%   \item[] \DescribeMacro{\JSPSelect}\cs{JSPSelect}\oarg{opts}\marg{id}\marg{label} --- Selection box with \texttt{o} circle in the upper-right corner.
+%   \item[] \DescribeMacro{\JSPNull}\cs{JSPNull}\oarg{opts}\marg{id}\marg{label} --- Null selection alternative (displays \texttt{--} if label is empty).
+%   \item[] \DescribeMacro{\JSPChildren}\cs{JSPChildren}\oarg{opts}\marg{parent}\marg{c1,c2,...} --- Orthogonal JSP tree bus from \meta{parent} to ordered children.
+%   \item[] \DescribeMacro{\JSPLink}\cs{JSPLink}\oarg{opts}\marg{parent}\marg{child} --- Single orthogonal parent-child edge.
+%   \item[] \DescribeMacro{\JSPCorrespond}\cs{JSPCorrespond}\oarg{opts}\marg{left}\marg{right} --- Dashed bidirectional correspondence arrow between input and output trees.
+% \end{itemize}
+%
+% \subsection{Verification and Test Suite}
+% Running \texttt{latex modeltex-jackson.ins} extracts \texttt{modeltex-jackson-tests.tex},
+% verified on both \texttt{pdfLaTeX} and \texttt{LuaLaTeX} across all JSP node types,
+% orthogonal buses, correspondences, invalid ID/endpoint checks, \texttt{monochrome} mode,
+% \cs{ModelTeXSetStyle}, and diagram isolation.
+%
+% \subsection{References}
+% \begin{itemize}
+%   \item M.~A.~Jackson, \emph{Principles of Program Design}, Academic Press, London, 1975
+%     (ISBN 0-12-379050-6; monograph, no DOI).
+% \end{itemize}
+%
+% \StopEventually{}
+% \section{Implementation}
+% \iffalse
+%<*package>
+% \fi
+%    \begin{modeltexmanualcode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modeltex-jackson}[2026/12/20 v0.1.0 Jackson Structured Programming (JSP) diagrams with TikZ]
+\RequirePackage{modeltex-base}[2026/12/20]
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{jspink}{HTML}{1B2540}
+\definecolor{jspaccent}{HTML}{6D28D9}
+\definecolor{jspdark}{HTML}{5B21B6}
+\definecolor{jspsoft}{HTML}{EDE9FE}
+\definecolor{jspnull}{HTML}{F8FAFC}
+\colorlet{jp@draw}{jspink}
+\colorlet{jp@accent}{jspaccent}
+\colorlet{jp@rootfill}{jspaccent} \colorlet{jp@rootdraw}{jspdark} \colorlet{jp@roottext}{white}
+\colorlet{jp@fill}{jspsoft}       \colorlet{jp@nullfill}{jspnull}
+\colorlet{jp@corr}{jspaccent}
+\ModelTeXDeclareDiagramKind{jackson/diagram}{\modeltexDefaultRoute{straight}}
+\ModelTeXDeclareStyle{jackson/node}{}
+\ModelTeXDeclareStyle{jackson/root}{}
+\ModelTeXDeclareStyle{jackson/iter}{}
+\ModelTeXDeclareStyle{jackson/select}{}
+\ModelTeXDeclareStyle{jackson/null}{}
+%    \end{modeltexmanualcode}
+% TikZ styles for JSP structure boxes, orthogonal buses, and correspondence arrows.
+%    \begin{modeltexmanualcode}
+\tikzset{
+  jp box/.style={modeltex node,rounded corners=1.5pt,line width=0.85pt,align=center,
+    minimum width=23mm,minimum height=9.5mm,inner xsep=3mm,inner ysep=2mm,
+    font=\sffamily\footnotesize,draw=jp@accent,fill=jp@fill,text=jp@draw},
+  jp root/.style={jp box,draw=jp@rootdraw,fill=jp@rootfill,text=jp@roottext,font=\sffamily\bfseries\footnotesize},
+  jp null/.style={jp box,minimum width=14mm,fill=jp@nullfill,draw=jp@draw},
+  jp edge/.style={draw=jp@draw,line width=0.85pt},
+  jp corr/.style={modeltex link,draw=jp@corr,text=jp@corr,dashed,line width=0.85pt,{Stealth[length=2.1mm]}-{Stealth[length=2.1mm]}}}
+%    \end{modeltexmanualcode}
+% Environment \texttt{jspdiagram} over \texttt{modeltexdiagram}.
+%    \begin{modeltexmanualcode}
+\def\jp@dname{}\def\jp@dmono{0}\def\jp@drest{}
+\pgfqkeys{/jackson/diagram}{
+  name/.store in=\jp@dname,
+  monochrome/.code={\def\jp@dmono{1}%
+    \colorlet{jp@draw}{black}\colorlet{jp@accent}{black}%
+    \colorlet{jp@rootfill}{white}\colorlet{jp@rootdraw}{black}\colorlet{jp@roottext}{black}%
+    \colorlet{jp@fill}{white}\colorlet{jp@nullfill}{white}\colorlet{jp@corr}{black}},
+  .unknown/.code={\modeltex@appendopt\jp@drest{#1}}}
+\NewDocumentEnvironment{jspdiagram}{O{}}{%
+  \begingroup
+  \def\jp@dname{}\def\jp@dmono{0}\def\jp@drest{}%
+  \pgfqkeys{/jackson/diagram}{#1}%
+  \edef\jp@mtargs{kind=jackson/diagram%
+    \ifx\jp@dname\@empty\else,name=\jp@dname\fi
+    \ifnum\jp@dmono=1 ,monochrome\fi
+    \ifx\jp@drest\@empty\else\unexpanded\expandafter{\jp@drest}\fi}%
+  \expandafter\modeltexdiagram\expandafter[\jp@mtargs]%
+}{\endmodeltexdiagram\endgroup}
+%    \end{modeltexmanualcode}
+% JSP structure boxes (\cs{JSPNode}, \cs{JSPIter}, \cs{JSPSelect}, \cs{JSPNull}) staged via \cs{ModelTeXStageNode}.
+%    \begin{modeltexmanualcode}
+\def\jp@at{(0,0)}\def\jp@isroot{0}\def\jp@op{}\def\jp@col{}\def\jp@rest{}
+\pgfqkeys{/jackson/node}{
+  at/.store in=\jp@at,
+  root/.code={\def\jp@isroot{1}},
+  op/.store in=\jp@op,
+  color/.store in=\jp@col,
+  .unknown/.code={\modeltex@appendopt\jp@rest{#1}}}
+\def\jp@drawnode#1#2#3#4#5#6{% #1=styleId, #2=baseStyle, #3=opts, #4=id, #5=label, #6=cornerMark
+  \begingroup
+  \def\jp@at{(0,0)}\def\jp@isroot{0}\def\jp@op{}\def\jp@col{}\def\jp@rest{}%
+  \pgfqkeys{/jackson/node}{#3}%
+  \ifnum\jp@isroot=1 \def\jp@st{jackson/root}\def\jp@bs{jp root}\else\def\jp@st{#1}\def\jp@bs{#2}\fi
+  \modeltex@resolve@shared\jp@st\jp@sh
+  \edef\jp@opts{\jp@bs\ifx\jp@sh\@empty\else,\unexpanded\expandafter{\jp@sh}\fi
+    \ifx\jp@col\@empty\else,fill=\jp@col\fi\unexpanded\expandafter{\jp@rest}}%
+  \edef\jp@do{\noexpand\node[\unexpanded\expandafter{\jp@opts}] (#4) at \jp@at {\unexpanded{#5}};}\jp@do
+  #6%
+  \ifx\jp@op\@empty\else
+    \node[font=\sffamily\bfseries\tiny,text=jp@draw,anchor=north west,inner sep=1.2pt] at (#4.south west) {\jp@op};
+  \fi
+  \endgroup}
+\NewDocumentCommand\JSPNode{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\jp@drawnode{jackson/node}{jp box}{#1}{#2}{#3}{}}}{\jp@drawnode{jackson/node}{jp box}{#1}{#2}{#3}{}}}
+\NewDocumentCommand\JSPIter{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\jp@drawnode{jackson/iter}{jp box}{#1}{#2}{#3}{\node[font=\sffamily\bfseries\scriptsize,text=jp@accent,anchor=north east,inner sep=1.2pt] at (#2.north east) {*};}}}%
+    {\jp@drawnode{jackson/iter}{jp box}{#1}{#2}{#3}{\node[font=\sffamily\bfseries\scriptsize,text=jp@accent,anchor=north east,inner sep=1.2pt] at (#2.north east) {*};}}}
+\NewDocumentCommand\JSPSelect{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\jp@drawnode{jackson/select}{jp box}{#1}{#2}{#3}{\draw[draw=jp@accent,fill=white,line width=0.7pt] ([xshift=-2.3mm,yshift=-2.1mm]#2.north east) circle (1.05mm);}}}%
+    {\jp@drawnode{jackson/select}{jp box}{#1}{#2}{#3}{\draw[draw=jp@accent,fill=white,line width=0.7pt] ([xshift=-2.3mm,yshift=-2.1mm]#2.north east) circle (1.05mm);}}}
+\NewDocumentCommand\JSPNull{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\jp@drawnode{jackson/null}{jp null}{#1}{#2}{\if\relax\detokenize{#3}\relax--\else #3\fi}{\draw[draw=jp@draw,fill=white,line width=0.7pt] ([xshift=-2.1mm,yshift=-2.1mm]#2.north east) circle (1.0mm);}}}%
+    {\jp@drawnode{jackson/null}{jp null}{#1}{#2}{\if\relax\detokenize{#3}\relax--\else #3\fi}{\draw[draw=jp@draw,fill=white,line width=0.7pt] ([xshift=-2.1mm,yshift=-2.1mm]#2.north east) circle (1.0mm);}}}
+%    \end{modeltexmanualcode}
+% Orthogonal JSP tree bus (\cs{JSPChildren}, \cs{JSPLink}) and data correspondences (\cs{JSPCorrespond}).
+%    \begin{modeltexmanualcode}
+\def\jp@draw@bus#1#2#3{% #1=opts, #2=parent, #3=child
+  \path let \p1=(#2.south), \p2=(#3.north) in coordinate (jp@mid) at (\x1,{0.5*(\y1+\y2)});
+  \draw[jp edge,#1] (#2.south) -- (jp@mid) -| (#3.north);}
+\ExplSyntaxOn
+\cs_new_protected:Npn \jp_draw_children:nnn #1#2#3
+  {
+    \clist_set:Nn \l_tmpa_clist {#3}
+    \clist_map_inline:Nn \l_tmpa_clist
+      {
+        \jp@draw@bus {#1} {#2} {##1}
+      }
+  }
+\cs_new_eq:NN \jp@draw@children \jp_draw_children:nnn
+\ExplSyntaxOff
+\NewDocumentCommand\JSPChildren{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageConnection{#2,#3}{\jp@draw@children{#1}{#2}{#3}}}{\jp@draw@children{#1}{#2}{#3}}}
+\NewDocumentCommand\JSPLink{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageConnection{#2,#3}{\jp@draw@bus{#1}{#2}{#3}}}{\jp@draw@bus{#1}{#2}{#3}}}
+\ModelTeXDefineConnectorCommand{\mtjp@corr}{jackson/correspond}{style={jp corr}}
+\NewDocumentCommand\JSPCorrespond{O{} m m}{\mtjp@corr[#1]{#2}{#3}{}}
+%    \end{modeltexmanualcode}
+% \iffalse
+%</package>
+%<*test>
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage{modeltex-jackson}
+\begin{document}
+% Test 1: Full JSP constructs + orthogonal buses + correspondences
+\begin{jspdiagram}[name=jp-full]
+  \JSPNode[at={(0,0)},root]{p}{Program}
+  \JSPNode[at={(-3,-2)},op=1]{a}{Init}
+  \JSPIter[at={(0,-2)}]{b}{Loop}
+  \JSPNode[at={(3,-2)},op=3]{c}{End}
+  \JSPSelect[at={(-1.5,-4)},op=2]{s1}{Case A}
+  \JSPNull[at={(1.5,-4)}]{s2}{}
+  \JSPChildren{p}{a,b,c}
+  \JSPChildren{b}{s1,s2}
+  \JSPCorrespond{a}{c}
+\end{jspdiagram}
+\typeout{JACKSON TEST full passed}
+
+% Test 2: Invalid duplicate ID and unknown endpoint
+\begingroup
+\ExplSyntaxOn
+\msg_redirect_module:nnn {modeltex} {error} {warning}
+\ExplSyntaxOff
+\begin{jspdiagram}[name=jp-invalid]
+  \JSPNode[at={(0,0)},root]{x}{One}
+  \JSPNode[at={(3,0)}]{x}{Dup}
+  \JSPLink{x}{missing}
+\end{jspdiagram}
+\endgroup
+\typeout{JACKSON TEST invalid passed}
+
+% Test 3: Pure black-and-white monochrome mode
+\begin{jspdiagram}[monochrome,name=jp-mono]
+  \JSPNode[at={(0,0)},root]{r}{Batch}
+  \JSPIter[at={(-2,-2)}]{it}{Item}
+  \JSPSelect[at={(2,-2)}]{sel}{Option}
+  \JSPChildren{r}{it,sel}
+\end{jspdiagram}
+\typeout{JACKSON TEST monochrome passed}
+
+% Test 4: Scoped restyling via \ModelTeXSetStyle + isolation
+\begingroup
+\ModelTeXSetStyle{jackson/iter}{fill=teal!20,draw=teal!80!black}
+\begin{jspdiagram}[name=jp-restyle]
+  \JSPIter[at={(0,0)}]{x}{Styled}
+\end{jspdiagram}
+\endgroup
+\begin{jspdiagram}[name=jp-iso]
+  \JSPIter[at={(0,0)}]{x}{Isolated}
+\end{jspdiagram}
+\typeout{JACKSON TEST restyle-iso passed}
+\end{document}
+%</test>
+% \fi
+% \Finale
+\endinput

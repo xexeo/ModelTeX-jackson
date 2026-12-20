@@ -1,0 +1,17 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{modeltex-jackson}
+\begin{document}
+\begin{jspdiagram}[monochrome]
+  \JSPNode[at={(0,0)},root]{batch}{Batch Update}
+  \JSPNode[at={(-3.6,-1.9)},op=1]{open}{Read First}
+  \JSPIter[at={(0,-1.9)}]{rec}{Process Record}
+  \JSPNode[at={(3.6,-1.9)},op=4]{close}{Write Totals}
+  \JSPSelect[at={(-1.6,-3.9)},op=2]{upd}{Update}
+  \JSPSelect[at={(1.6,-3.9)},op=3]{del}{Delete}
+  \JSPChildren{batch}{open,rec,close}
+  \JSPChildren{rec}{upd,del}
+\end{jspdiagram}
+\end{document}

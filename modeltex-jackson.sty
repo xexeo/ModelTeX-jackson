@@ -1,0 +1,123 @@
+%%
+%% This is file `modeltex-jackson.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% modeltex-jackson.dtx  (with options: `package')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from modeltex-jackson.sty.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file modeltex-jackson.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modeltex-jackson}[2026/12/20 v0.1.0 Jackson Structured Programming (JSP) diagrams with TikZ]
+\RequirePackage{modeltex-base}[2026/12/20]
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{jspink}{HTML}{1B2540}
+\definecolor{jspaccent}{HTML}{6D28D9}
+\definecolor{jspdark}{HTML}{5B21B6}
+\definecolor{jspsoft}{HTML}{EDE9FE}
+\definecolor{jspnull}{HTML}{F8FAFC}
+\colorlet{jp@draw}{jspink}
+\colorlet{jp@accent}{jspaccent}
+\colorlet{jp@rootfill}{jspaccent} \colorlet{jp@rootdraw}{jspdark} \colorlet{jp@roottext}{white}
+\colorlet{jp@fill}{jspsoft}       \colorlet{jp@nullfill}{jspnull}
+\colorlet{jp@corr}{jspaccent}
+\ModelTeXDeclareDiagramKind{jackson/diagram}{\modeltexDefaultRoute{straight}}
+\ModelTeXDeclareStyle{jackson/node}{}
+\ModelTeXDeclareStyle{jackson/root}{}
+\ModelTeXDeclareStyle{jackson/iter}{}
+\ModelTeXDeclareStyle{jackson/select}{}
+\ModelTeXDeclareStyle{jackson/null}{}
+\tikzset{
+  jp box/.style={modeltex node,rounded corners=1.5pt,line width=0.85pt,align=center,
+    minimum width=23mm,minimum height=9.5mm,inner xsep=3mm,inner ysep=2mm,
+    font=\sffamily\footnotesize,draw=jp@accent,fill=jp@fill,text=jp@draw},
+  jp root/.style={jp box,draw=jp@rootdraw,fill=jp@rootfill,text=jp@roottext,font=\sffamily\bfseries\footnotesize},
+  jp null/.style={jp box,minimum width=14mm,fill=jp@nullfill,draw=jp@draw},
+  jp edge/.style={draw=jp@draw,line width=0.85pt},
+  jp corr/.style={modeltex link,draw=jp@corr,text=jp@corr,dashed,line width=0.85pt,{Stealth[length=2.1mm]}-{Stealth[length=2.1mm]}}}
+\def\jp@dname{}\def\jp@dmono{0}\def\jp@drest{}
+\pgfqkeys{/jackson/diagram}{
+  name/.store in=\jp@dname,
+  monochrome/.code={\def\jp@dmono{1}%
+    \colorlet{jp@draw}{black}\colorlet{jp@accent}{black}%
+    \colorlet{jp@rootfill}{white}\colorlet{jp@rootdraw}{black}\colorlet{jp@roottext}{black}%
+    \colorlet{jp@fill}{white}\colorlet{jp@nullfill}{white}\colorlet{jp@corr}{black}},
+  .unknown/.code={\modeltex@appendopt\jp@drest{#1}}}
+\NewDocumentEnvironment{jspdiagram}{O{}}{%
+  \begingroup
+  \def\jp@dname{}\def\jp@dmono{0}\def\jp@drest{}%
+  \pgfqkeys{/jackson/diagram}{#1}%
+  \edef\jp@mtargs{kind=jackson/diagram%
+    \ifx\jp@dname\@empty\else,name=\jp@dname\fi
+    \ifnum\jp@dmono=1 ,monochrome\fi
+    \ifx\jp@drest\@empty\else\unexpanded\expandafter{\jp@drest}\fi}%
+  \expandafter\modeltexdiagram\expandafter[\jp@mtargs]%
+}{\endmodeltexdiagram\endgroup}
+\def\jp@at{(0,0)}\def\jp@isroot{0}\def\jp@op{}\def\jp@col{}\def\jp@rest{}
+\pgfqkeys{/jackson/node}{
+  at/.store in=\jp@at,
+  root/.code={\def\jp@isroot{1}},
+  op/.store in=\jp@op,
+  color/.store in=\jp@col,
+  .unknown/.code={\modeltex@appendopt\jp@rest{#1}}}
+\def\jp@drawnode#1#2#3#4#5#6{% #1=styleId, #2=baseStyle, #3=opts, #4=id, #5=label, #6=cornerMark
+  \begingroup
+  \def\jp@at{(0,0)}\def\jp@isroot{0}\def\jp@op{}\def\jp@col{}\def\jp@rest{}%
+  \pgfqkeys{/jackson/node}{#3}%
+  \ifnum\jp@isroot=1 \def\jp@st{jackson/root}\def\jp@bs{jp root}\else\def\jp@st{#1}\def\jp@bs{#2}\fi
+  \modeltex@resolve@shared\jp@st\jp@sh
+  \edef\jp@opts{\jp@bs\ifx\jp@sh\@empty\else,\unexpanded\expandafter{\jp@sh}\fi
+    \ifx\jp@col\@empty\else,fill=\jp@col\fi\unexpanded\expandafter{\jp@rest}}%
+  \edef\jp@do{\noexpand\node[\unexpanded\expandafter{\jp@opts}] (#4) at \jp@at {\unexpanded{#5}};}\jp@do
+  #6%
+  \ifx\jp@op\@empty\else
+    \node[font=\sffamily\bfseries\tiny,text=jp@draw,anchor=north west,inner sep=1.2pt] at (#4.south west) {\jp@op};
+  \fi
+  \endgroup}
+\NewDocumentCommand\JSPNode{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\jp@drawnode{jackson/node}{jp box}{#1}{#2}{#3}{}}}{\jp@drawnode{jackson/node}{jp box}{#1}{#2}{#3}{}}}
+\NewDocumentCommand\JSPIter{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\jp@drawnode{jackson/iter}{jp box}{#1}{#2}{#3}{\node[font=\sffamily\bfseries\scriptsize,text=jp@accent,anchor=north east,inner sep=1.2pt] at (#2.north east) {*};}}}%
+    {\jp@drawnode{jackson/iter}{jp box}{#1}{#2}{#3}{\node[font=\sffamily\bfseries\scriptsize,text=jp@accent,anchor=north east,inner sep=1.2pt] at (#2.north east) {*};}}}
+\NewDocumentCommand\JSPSelect{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\jp@drawnode{jackson/select}{jp box}{#1}{#2}{#3}{\draw[draw=jp@accent,fill=white,line width=0.7pt] ([xshift=-2.3mm,yshift=-2.1mm]#2.north east) circle (1.05mm);}}}%
+    {\jp@drawnode{jackson/select}{jp box}{#1}{#2}{#3}{\draw[draw=jp@accent,fill=white,line width=0.7pt] ([xshift=-2.3mm,yshift=-2.1mm]#2.north east) circle (1.05mm);}}}
+\NewDocumentCommand\JSPNull{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\jp@drawnode{jackson/null}{jp null}{#1}{#2}{\if\relax\detokenize{#3}\relax--\else #3\fi}{\draw[draw=jp@draw,fill=white,line width=0.7pt] ([xshift=-2.1mm,yshift=-2.1mm]#2.north east) circle (1.0mm);}}}%
+    {\jp@drawnode{jackson/null}{jp null}{#1}{#2}{\if\relax\detokenize{#3}\relax--\else #3\fi}{\draw[draw=jp@draw,fill=white,line width=0.7pt] ([xshift=-2.1mm,yshift=-2.1mm]#2.north east) circle (1.0mm);}}}
+\def\jp@draw@bus#1#2#3{% #1=opts, #2=parent, #3=child
+  \path let \p1=(#2.south), \p2=(#3.north) in coordinate (jp@mid) at (\x1,{0.5*(\y1+\y2)});
+  \draw[jp edge,#1] (#2.south) -- (jp@mid) -| (#3.north);}
+\ExplSyntaxOn
+\cs_new_protected:Npn \jp_draw_children:nnn #1#2#3
+  {
+    \clist_set:Nn \l_tmpa_clist {#3}
+    \clist_map_inline:Nn \l_tmpa_clist
+      {
+        \jp@draw@bus {#1} {#2} {##1}
+      }
+  }
+\cs_new_eq:NN \jp@draw@children \jp_draw_children:nnn
+\ExplSyntaxOff
+\NewDocumentCommand\JSPChildren{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageConnection{#2,#3}{\jp@draw@children{#1}{#2}{#3}}}{\jp@draw@children{#1}{#2}{#3}}}
+\NewDocumentCommand\JSPLink{O{} m m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageConnection{#2,#3}{\jp@draw@bus{#1}{#2}{#3}}}{\jp@draw@bus{#1}{#2}{#3}}}
+\ModelTeXDefineConnectorCommand{\mtjp@corr}{jackson/correspond}{style={jp corr}}
+\NewDocumentCommand\JSPCorrespond{O{} m m}{\mtjp@corr[#1]{#2}{#3}{}}
+\endinput
+%%
+%% End of file `modeltex-jackson.sty'.

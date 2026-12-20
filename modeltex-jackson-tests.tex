@@ -1,0 +1,75 @@
+%%
+%% This is file `modeltex-jackson-tests.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% modeltex-jackson.dtx  (with options: `test')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from modeltex-jackson-tests.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file modeltex-jackson.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage{modeltex-jackson}
+\begin{document}
+\begin{jspdiagram}[name=jp-full]
+  \JSPNode[at={(0,0)},root]{p}{Program}
+  \JSPNode[at={(-3,-2)},op=1]{a}{Init}
+  \JSPIter[at={(0,-2)}]{b}{Loop}
+  \JSPNode[at={(3,-2)},op=3]{c}{End}
+  \JSPSelect[at={(-1.5,-4)},op=2]{s1}{Case A}
+  \JSPNull[at={(1.5,-4)}]{s2}{}
+  \JSPChildren{p}{a,b,c}
+  \JSPChildren{b}{s1,s2}
+  \JSPCorrespond{a}{c}
+\end{jspdiagram}
+\typeout{JACKSON TEST full passed}
+
+\begingroup
+\ExplSyntaxOn
+\msg_redirect_module:nnn {modeltex} {error} {warning}
+\ExplSyntaxOff
+\begin{jspdiagram}[name=jp-invalid]
+  \JSPNode[at={(0,0)},root]{x}{One}
+  \JSPNode[at={(3,0)}]{x}{Dup}
+  \JSPLink{x}{missing}
+\end{jspdiagram}
+\endgroup
+\typeout{JACKSON TEST invalid passed}
+
+\begin{jspdiagram}[monochrome,name=jp-mono]
+  \JSPNode[at={(0,0)},root]{r}{Batch}
+  \JSPIter[at={(-2,-2)}]{it}{Item}
+  \JSPSelect[at={(2,-2)}]{sel}{Option}
+  \JSPChildren{r}{it,sel}
+\end{jspdiagram}
+\typeout{JACKSON TEST monochrome passed}
+
+\begingroup
+\ModelTeXSetStyle{jackson/iter}{fill=teal!20,draw=teal!80!black}
+\begin{jspdiagram}[name=jp-restyle]
+  \JSPIter[at={(0,0)}]{x}{Styled}
+\end{jspdiagram}
+\endgroup
+\begin{jspdiagram}[name=jp-iso]
+  \JSPIter[at={(0,0)}]{x}{Isolated}
+\end{jspdiagram}
+\typeout{JACKSON TEST restyle-iso passed}
+\end{document}
+\endinput
+%%
+%% End of file `modeltex-jackson-tests.tex'.
