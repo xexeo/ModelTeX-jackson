@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>modeltex-jackson — Jackson Structured Programming (JSP) Diagrams for LaTeX &amp; TikZ</title>
-  <meta name="description" content="Jackson Structured Programming (JSP) diagrams (Jackson 1975) for LaTeX and TikZ, built on the OMG Diagram Definition 1.1 core of modeltex-base.">
+  <title>modeltex-jackson — JSP (1975) &amp; JSD (1983) Diagrams for LaTeX &amp; TikZ</title>
+  <meta name="description" content="Complete JSP (Jackson 1975) and JSD (Jackson 1983) diagrams — DSD, PSD with backtracking, ESD, and SSD/SND with multiplicity bars — for LaTeX and TikZ on OMG DD 1.1.">
   <meta name="author" content="Geraldo Xexéo">
   <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-jackson/">
   <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-jackson/pt/">
@@ -21,8 +21,9 @@
       <nav class="nav-links">
         <a href="#overview">Overview</a>
         <a href="#examples">Examples</a>
-        <a href="#install">Install</a>
-        <a href="manual.pdf">Manual PDF</a>
+        <a href="#quick-reference">Quick Reference</a>
+        <a href="manual.pdf">Manual</a>
+        <a href="#references">References</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         <span class="lang-switch" aria-label="Language">
           <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
@@ -37,39 +38,41 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-jackson logo"></div>
         <div class="badges">
-          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
-          <span class="badge">Jackson (1975) · JSP</span>
+          <span class="badge stable">v0.2.0 · OMG DD 1.1</span>
+          <span class="badge">JSP (1975) &amp; JSD (1983)</span>
           <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
           <span class="badge">LPPL 1.3c</span>
         </div>
-        <h1>Jackson Structured Programming (JSP) diagrams in native LaTeX &amp; TikZ</h1>
-        <p class="lead">Draw JSP data and program structure trees following Michael A. Jackson's <em>Principles of Program Design</em> (1975), built natively on the OMG Diagram Definition 1.1 core of <code>modeltex-base</code> — with sequences, iterations (<code>*</code>), selections (<code>°</code>), null alternatives, orthogonal tree buses, data-correspondence arrows, and pure black-and-white <code>monochrome</code> output.</p>
+        <h1>JSP &amp; JSD diagrams in native LaTeX &amp; TikZ</h1>
+        <p class="lead">Typeset all four Jackson diagram families—Data Structure Diagrams (DSD), Program Structure Diagrams (PSD) with backtracking, Entity-Structure Diagrams (ESD), and System Specification / Network Diagrams (SSD/SND)—on the OMG Diagram Definition 1.1 core of <code>modeltex-base</code>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="manual.pdf">Read the 4-Phase Manual (PDF)</a>
-          <a class="btn btn-secondary" href="#examples">Explore Examples</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-jackson">GitHub</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Quick Reference</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
       </div>
     </section>
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Complete JSP Vocabulary over OMG DD 1.1</h2>
-        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-jackson.dtx</code>) with a 4-test executable verification suite.</p>
+        <h2 class="sec-title">All Four Jackson Families over OMG DD 1.1</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-jackson.dtx</code>) with a 7-test executable verification suite on pdfLaTeX and LuaLaTeX.</p>
         <div class="cards-3">
           <article class="card">
-            <span class="pill-tag">Structure Boxes</span>
-            <h3>Sequence, Iteration &amp; Selection</h3>
-            <p><code>\JSPNode</code> (sequence/root), <code>\JSPIter</code> (top-right <code>*</code>), <code>\JSPSelect</code> (top-right <code>°</code>), and <code>\JSPNull</code> (empty dash branch).</p>
+            <span class="pill-tag">DSD &amp; PSD · Backtracking</span>
+            <h3>Trees, Conditions &amp; Posit/Admit</h3>
+            <p><code>\JSPNode</code>, <code>\JSPIter</code> (<code>*</code>), <code>\JSPSelect</code> (<code>°</code>), <code>\JSPNull</code> (<code>plain</code>), <code>\JSPPosit</code> (<code>?</code>), <code>\JSPAdmit</code> (<code>!</code>), <code>\JSPQuit</code> (<code>Q</code>), <code>\JSPSubtree</code>, <code>cond=</code>, <code>op=</code>/<code>op-pos=</code>, and labeled <code>\JSPCorrespond</code>.</p>
           </article>
           <article class="card">
-            <span class="pill-tag">Tree Decomposition</span>
-            <h3>Orthogonal Buses &amp; Operations</h3>
-            <p><code>\JSPChildren</code> (clean horizontal orthogonal bus from parent to children), <code>\JSPLink</code>, and numbered elementary operations (<code>op=</code>).</p>
+            <span class="pill-tag">JSD ESD · Entity Lifecycles</span>
+            <h3>Entities, Shared &amp; Marsupial Actions</h3>
+            <p><code>esddiagram</code> applies a warm amber lifecycle palette to <code>\JSDEntity</code> and <code>\JSDAction</code>, supporting <code>shared</code> synchronized-action pills and <code>marsupial</code> dashed double borders.</p>
           </article>
           <article class="card">
-            <span class="pill-tag">Data Correspondence</span>
-            <h3>Input/Output Matching &amp; Monochrome</h3>
-            <p><code>\JSPCorrespond</code> (dashed bidirectional correspondence arrows between input and output trees) plus scoped <code>\ModelTeXSetStyle</code> and <code>[monochrome]</code>.</p>
+            <span class="pill-tag">JSD SSD / SND · Networks</span>
+            <h3>Processes, Streams, SV &amp; <code>||</code> Bars</h3>
+            <p><code>ssddiagram</code> (<code>jsdsnddiagram</code>) connects <code>\SSDProcess</code>, circular <code>\SSDStream</code> (<code>merge=rough|fixed</code>), diamond <code>\SSDStateVector</code>, <code>\SIDDatabase</code>, <code>\SIDScheduler</code>, <code>\SSDRoughMerge</code>, and <code>multiplicity=src|dst|both</code>.</p>
           </article>
         </div>
       </div>
@@ -77,36 +80,78 @@
 
     <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Rendered JSP Examples</h2>
-        <p class="sec-sub">Compiled directly from the standalone examples in <code>examples/</code> and verified on both pdfLaTeX and LuaLaTeX.</p>
+        <h2 class="sec-title">Rendered JSP &amp; JSD Examples</h2>
+        <p class="sec-sub">Compiled directly from the standalone sources in <code>examples/</code> at 180 DPI and visually inspected for zero overlaps.</p>
         <div class="cards-2">
           <article class="card">
-            <span class="pill-tag">Program Structure · Sequence, * &amp; °</span>
-            <h3>Customer Orders Report with Numbered Operations</h3>
-            <div class="fig"><img src="ex-program.png" alt="JSP customer orders report diagram"></div>
+            <span class="pill-tag">PSD · Backtracking &amp; Conditions</span>
+            <h3>Batch Processor with <code>posit</code>, <code>admit</code>, <code>quit</code> &amp; <code>op=</code></h3>
+            <div class="fig"><img src="ex-psd-backtracking.png" alt="JSP Program Structure Diagram with posit, admit, quit, condition pills, reusable subtree, and multi-operation badges"></div>
           </article>
           <article class="card">
-            <span class="pill-tag">Data Correspondence</span>
-            <h3>Input Sales File to Output Summary Report</h3>
-            <div class="fig"><img src="ex-correspondence.png" alt="JSP input/output data correspondence diagram"></div>
+            <span class="pill-tag">JSD ESD · Entity Life History</span>
+            <h3>Book &amp; Reservation Entity Structure with Shared &amp; Marsupial Actions</h3>
+            <div class="fig"><img src="ex-jsd-esd.png" alt="JSD Entity-Structure Diagram for BOOK and RESERVATION with shared and marsupial actions"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">JSD SSD / SID · System Network</span>
+            <h3>Model &amp; Function Processes, Data Streams, Rough Merge, State Vector &amp; <code>||</code> Multiplicity</h3>
+            <div class="fig"><img src="ex-jsd-ssd.png" alt="JSD System Specification Diagram with external, I/O, model, and function processes, stream circles, rough merge, state vector diamond, SID database/scheduler, and double multiplicity bars"></div>
           </article>
           <article class="card wide">
             <span class="pill-tag">Monochrome · Print-Ready</span>
-            <h3>Pure Black-and-White Batch Update (<code>\begin{jspdiagram}[monochrome]</code>)</h3>
-            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white JSP diagram"></div>
+            <h3>Pure Black-and-White Output (<code>\begin{psddiagram}[monochrome]</code>)</h3>
+            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white monochrome JSP backtracking diagram ready for academic printing"></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="alt" id="install">
+    <section class="alt" id="quick-reference">
       <div class="wrap">
-        <h2 class="sec-title">Build &amp; Verify</h2>
-        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5+. Extract the package and test suite from <code>modeltex-jackson.dtx</code>:</p>
-        <pre><code>latex modeltex-jackson.ins
+        <h2 class="sec-title">Quick Reference &amp; Build</h2>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5+. Environments: <code>jspdiagram</code>, <code>dsddiagram</code>, <code>psddiagram</code>, <code>esddiagram</code>, and <code>ssddiagram</code> (<code>jsdsnddiagram</code>).</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">DSD, PSD &amp; ESD</span>
+            <h3>Tree &amp; Lifecycle Commands</h3>
+            <p><code>\JSPNode</code>, <code>\JSPIter</code>, <code>\JSPSelect</code>, <code>\JSPNull[plain]</code><br>
+               <code>\JSPPosit</code>, <code>\JSPAdmit</code>, <code>\JSPQuit</code>, <code>\JSPSubtree</code><br>
+               <code>\JSDEntity</code>, <code>\JSDAction[shared,marsupial]</code><br>
+               <code>\JSPChildren</code>, <code>\JSPLink[cond=]</code>, <code>\JSPCorrespond[label=]</code></p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">SSD &amp; SID</span>
+            <h3>Network &amp; Multiplicity</h3>
+            <p><code>\SSDProcess[type=model|function|io|external]</code><br>
+               <code>\SSDStream[merge=rough|fixed]</code>, <code>\SSDStateVector</code><br>
+               <code>\SIDDatabase</code>, <code>\SIDScheduler</code>, <code>\SSDRoughMerge</code><br>
+               <code>\SSDConnect</code>, <code>\SSDStreamLink</code>, <code>\SSDSVLink</code> (<code>multiplicity=src|dst|both</code>)</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Verify &amp; Compile</span>
+            <h3>Extract &amp; Dual-Engine Test</h3>
+            <pre><code>latex modeltex-jackson.ins
 pdflatex -halt-on-error modeltex-jackson-tests.tex
 lualatex -halt-on-error modeltex-jackson-tests.tex
 lualatex modeltex-jackson.dtx</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="wrap">
+        <h2 class="sec-title">References, Standards &amp; Resources</h2>
+        <p class="sec-sub">Foundational JSP/JSD literature, course specifications, and OMG Diagram Definition standards.</p>
+        <ul>
+          <li>M. A. Jackson (1975). <em>Principles of Program Design</em>. Academic Press, London (ISBN 0-12-379050-6; monograph, no DOI).</li>
+          <li>M. A. Jackson (1983). <em>System Development</em>. Prentice-Hall, Englewood Cliffs, NJ (monograph, no DOI).</li>
+          <li><a href="https://doi.org/10.1109/TSE.1986.6312938" target="_blank" rel="noopener">Cameron, J. R. (1986). An overview of JSD. <em>IEEE Transactions on Software Engineering</em>, SE-12(2), 222–240 (DOI: 10.1109/TSE.1986.6312938)</a></li>
+          <li><a href="https://cs.uwaterloo.ca/~gweddell/cs446/DesignMethodsTwo.pdf" target="_blank" rel="noopener">Weddell, G. — University of Waterloo CS446 / SE464: Design Methods Two (JSP &amp; JSD Lecture Notes)</a></li>
+          <li><a href="https://www.jacksonstructuredprogramming.com/" target="_blank" rel="noopener">Jackson Structured Programming (JSP) Reference Site</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification (2015; no DOI)</a></li>
+        </ul>
       </div>
     </section>
   </main>
